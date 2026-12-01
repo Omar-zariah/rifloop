@@ -1472,6 +1472,30 @@
       }
     });
 
+    // Pre-cache video into memory Blob on fast desktop connections for zero-latency GitHub Pages / CDN scrubbing
+    if (!prefersReducedMotion && !(navigator.connection && navigator.connection.saveData)) {
+      window.addEventListener('load', () => {
+        const srcEl = installVideo.querySelector('source');
+        const videoUrl = srcEl ? srcEl.getAttribute('src') : installVideo.currentSrc;
+        if (!videoUrl || videoUrl.startsWith('blob:')) return;
+        fetch(videoUrl, { cache: 'force-cache' })
+          .then(res => (res.ok ? res.blob() : null))
+          .then(blob => {
+            if (!blob) return;
+            const blobUrl = URL.createObjectURL(blob);
+            const savedTime = targetInstallTime || installVideo.currentTime || 0;
+            installVideo.src = blobUrl;
+            installVideo.load();
+            installVideo.addEventListener('loadedmetadata', () => {
+              installMetadataReady = true;
+              installVideo.currentTime = Number(clamp(savedTime, 0, installDuration).toFixed(3));
+              installVideo.pause();
+            }, { once: true });
+          })
+          .catch(() => { });
+      }, { once: true });
+    }
+
     installVideo.addEventListener('seeked', () => {
       if (pendingInstallTime !== null && !prefersReducedMotion) {
         const nextTime = pendingInstallTime;
