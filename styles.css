@@ -7502,6 +7502,15 @@ form:invalid .form-send {
   justify-content: space-between;
 }
 
+/* Integrated V2 Network & Client Ecosystem sections */
+.rifloop-v2-section,
+.rifloop-clients-section {
+  position: relative;
+  background: #0B1018;
+  overflow: clip;
+  border-top: 1px solid rgba(245, 247, 250, 0.08);
+}
+
 .install-stages-bar {
   display: grid;
   grid-template-columns: repeat(8, minmax(0, 1fr));

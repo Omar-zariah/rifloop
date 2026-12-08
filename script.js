@@ -251,8 +251,8 @@
     fr: ['Opérateurs télécom', 'Entrepreneurs infrastructure', 'Datacenters', 'Clients commerciaux & privés'],
     nl: ['Telecomoperatoren', 'Infrastructuurcontractors', 'Datacenters', 'Zakelijke & privéklanten']
   };
-  const atlasLength = atlasActivePath.getTotalLength();
-  [atlasActivePath, atlasGlowPath].forEach(path => {
+  const atlasLength = atlasActivePath ? atlasActivePath.getTotalLength() : 0;
+  [atlasActivePath, atlasGlowPath].filter(Boolean).forEach(path => {
     path.style.strokeDasharray = String(atlasLength);
     path.style.strokeDashoffset = String(atlasLength);
   });
@@ -785,9 +785,10 @@
 
   function updateStage(stage) {
     activeStage = stage;
+    if (!diagramCard) return;
     diagramCard.dataset.stage = String(stage);
-    phaseName.textContent = phases[language][stage - 1] || phases.en[stage - 1];
-    phaseCount.textContent = `0${stage} / 06`;
+    if (phaseName) phaseName.textContent = phases[language][stage - 1] || phases.en[stage - 1];
+    if (phaseCount) phaseCount.textContent = `0${stage} / 06`;
     steps.forEach(el => el.classList.toggle('active', Number(el.dataset.stage) === stage));
     bars.forEach((el, i) => el.classList.toggle('on', i < stage));
     all('.stage-dot-btn').forEach(btn => {
@@ -858,7 +859,7 @@
     updateStage(activeStage);
     if (typeof syncStoryLabels === 'function') syncStoryLabels();
     if (typeof syncInstallStageUI === 'function') syncInstallStageUI();
-    atlasStatus.textContent = atlasNames[language][Math.max(0, activeAtlas)];
+    if (atlasStatus) atlasStatus.textContent = atlasNames[language][Math.max(0, activeAtlas)];
     updateVideoButtons();
     if (gsapReady) initSplitHeadings();
     try { localStorage.setItem('rifloop-premium-language', language); } catch (_) { }
@@ -1145,6 +1146,7 @@
      11. NETWORK ATLAS
      ═════════════════════════════════════════════════════════════════════════ */
   function updateAtlas() {
+    if (!atlasJourney || !atlasActivePath) return;
     const bounds = atlasJourney.getBoundingClientRect();
     const total = Math.max(1, bounds.height - window.innerHeight);
     const progress = Math.max(0, Math.min(1, (-bounds.top + window.innerHeight * 0.20) / total));

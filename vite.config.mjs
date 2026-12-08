@@ -23,12 +23,14 @@ function copyStaticExtras() {
         fs.cpSync(mediaSrc, mediaDest, { recursive: true });
       }
 
-      // Copy script.js
-      const scriptSrc = path.resolve('script.js');
-      const scriptDest = path.resolve(out, 'script.js');
-      if (fs.existsSync(scriptSrc)) {
-        fs.copyFileSync(scriptSrc, scriptDest);
-      }
+      // Copy script.js and standalone Web Component scripts
+      ['script.js', 'rifloop-network.js', 'rifloop-clients.js'].forEach(file => {
+        const src = path.resolve(file);
+        const dest = path.resolve(out, file);
+        if (fs.existsSync(src)) {
+          fs.copyFileSync(src, dest);
+        }
+      });
 
       // Copy .htaccess if present
       const htaccessSrc = path.resolve('.htaccess');
