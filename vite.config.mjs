@@ -24,7 +24,7 @@ function copyStaticExtras() {
       }
 
       // Copy script.js and standalone Web Component scripts
-      ['script.js', 'rifloop-network.js', 'rifloop-clients.js'].forEach(file => {
+      ['script.js', 'rifloop-network.js', 'rifloop-clients.js', 'rifloop-tech.js', 'motion.css', 'motion.js'].forEach(file => {
         const src = path.resolve(file);
         const dest = path.resolve(out, file);
         if (fs.existsSync(src)) {

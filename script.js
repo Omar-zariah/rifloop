@@ -94,7 +94,7 @@
   const translations = {
     fr: {
       navHome: 'Accueil', navAbout: 'Entreprise', navServices: 'Services', navSectors: 'Secteurs', navProjects: 'Projets', navContact: 'Contact', navMethod: 'Notre méthode', navFilm: 'Notre travail', navFootage: 'Vidéos de terrain', navNetwork: 'Le réseau', navCta: 'Demander un devis',
-      heroTag: 'INFRASTRUCTURE FIBRE OPTIQUE / BELGIQUE', heroPrelude: 'GÉNIE CIVIL · GAINES · SOUFFLAGE · SOUDURE · TESTS', heroLine1: 'Conçu pour', heroLine2: 'la connexion.', heroBody: 'Infrastructure fibre optique, installation, soudure et tests — assurer la connectivité depuis le terrain.', heroExplore: 'Explorer nos services',
+      heroTag: 'INFRASTRUCTURE FIBRE OPTIQUE / BELGIQUE', heroPrelude: 'GÉNIE CIVIL · GAINES · SOUFFLAGE · SOUDURE · TESTS', heroLine1: 'Nous bâtissons', heroLine2: 'le monde entre.', heroBody: 'Du génie civil au déploiement optique, nous construisons l’infrastructure qui rend la connectivité possible.', heroExplore: 'Explorer notre expertise', heroSecondary: 'Démarrer un projet',
       scrollHeroPrompt: 'DÉFILER POUR SUIVRE L’INSTALLATION',
       heroSeqTag: 'SÉQUENCE D’INSTALLATION',
       heroStage1: 'Tranchées',
@@ -165,7 +165,7 @@
     },
     nl: {
       navHome: 'Home', navAbout: 'Over ons', navServices: 'Diensten', navSectors: 'Sectoren', navProjects: 'Projecten', navContact: 'Contact', navMethod: 'Onze werkwijze', navFilm: 'Het werk', navFootage: 'Echte werfvideo’s', navNetwork: 'Het netwerk', navCta: 'Offerte aanvragen',
-      heroTag: 'GLASVEZELINFRASTRUCTUUR / BELGIË', heroPrelude: 'GRONDWERKEN · BUIZEN · BLAZEN · LASSEN · TESTEN', heroLine1: 'Gebouwd voor', heroLine2: 'verbinding.', heroBody: 'Glasvezelinfrastructuur, installatie, fusielassen en meting — connectiviteit realiseren vanaf de grond.', heroExplore: 'Bekijk onze diensten',
+      heroTag: 'GLASVEZELINFRASTRUCTUUR / BELGIË', heroPrelude: 'GRONDWERKEN · BUIZEN · BLAZEN · LASSEN · TESTEN', heroLine1: 'Wij bouwen', heroLine2: 'de wereld ertussen.', heroBody: 'Van civiele werken tot glasvezeluitrol: wij bouwen de infrastructuur die connectiviteit mogelijk maakt.', heroExplore: 'Bekijk onze expertise', heroSecondary: 'Start een project',
       scrollHeroPrompt: 'SCROLL OM DE INSTALLATIE TE VOLGEN',
       heroSeqTag: 'INSTALLATIESEQUENTIE',
       heroStage1: 'Sleufwerken',
@@ -1679,32 +1679,220 @@
   renderScroll();
 
   /* ═════════════════════════════════════════════════════════════════════════
-     13. CONTACT FORM ENQUIRY
+     13. COVERAGE MAP, CLIENT HANDOFF & CONTACT BRIEF GENERATOR
      ═════════════════════════════════════════════════════════════════════════ */
-  one('#enquiryForm').addEventListener('submit', event => {
-    event.preventDefault();
-    const form = event.currentTarget;
-    if (!form.reportValidity()) return;
-    audioFX.milestone();
+  const locationField = one('#location');
+  const serviceField = one('#service');
+  const scopeChips = all('.scope-chip');
+  let userEditedLocation = false;
+  let userEditedService = false;
+
+  if (locationField) {
+    locationField.addEventListener('input', (e) => {
+      if (e.isTrusted) userEditedLocation = Boolean(locationField.value.trim());
+    });
+  }
+  if (serviceField) {
+    serviceField.addEventListener('change', (e) => {
+      if (e.isTrusted) userEditedService = true;
+      scopeChips.forEach(c => c.classList.toggle('is-active', c.dataset.scope === serviceField.value));
+    });
+  }
+
+  // Coverage section (#coverage)
+  const regionData = {
+    'Brussels': {
+      kicker: 'REGIONAL ENQUIRY · BRUSSELS',
+      title: 'Brussels Capital Region',
+      desc: 'Available for urban micro-trenching, ODF data center cross-connects, commercial campus links, and precision splicing enquiries subject to project scope.',
+      items: ['URBAN CIVIL & MICRODUCTS', 'DATA CENTER & ENTERPRISE', 'OTDR VERIFICATION']
+    },
+    'Flanders': {
+      kicker: 'REGIONAL ENQUIRY · FLANDERS',
+      title: 'Flanders Region',
+      desc: 'Available for FTTH/FTTB corridor builds, industrial park duct networks, pneumatic cable blowing, and subcontractor field execution subject to scope.',
+      items: ['FTTH & INDUSTRIAL PARKS', 'PNEUMATIC CABLE BLOWING', 'CIVIL SUBCONTRACTING']
+    },
+    'Limburg & Liège': {
+      kicker: 'REGIONAL ENQUIRY · LIMBURG & LIÈGE',
+      title: 'Limburg & Liège Corridor',
+      desc: 'Available for inter-site fiber routes, logistics warehouse connectivity, fusion splicing closures, and OTDR certification enquiries.',
+      items: ['LOGISTICS & CAMPUS LINKS', 'FUSION SPLICING & CLOSURES', 'CERTIFIED HANDOVER']
+    },
+    'Wallonia': {
+      kicker: 'REGIONAL ENQUIRY · WALLONIA',
+      title: 'Wallonia Region',
+      desc: 'Available for regional civil & duct pathways, municipal connectivity routes, and private fiber installation enquiries subject to site feasibility.',
+      items: ['DUCT & CHAMBER BUILDS', 'MUNICIPAL & PRIVATE LINKS', 'OPTICAL TESTING']
+    }
+  };
+
+  let activeCoverageRegion = 'Brussels';
+  const covNodes = all('#mapArt .map-node');
+  const covTabs = all('.region-tab');
+  const covSignal = one('#coverageSignalLine');
+
+  function selectCoverageRegion(region) {
+    const info = regionData[region];
+    if (!info) return;
+    activeCoverageRegion = region;
+    covNodes.forEach(n => n.classList.toggle('active', n.dataset.covRegion === region));
+    covTabs.forEach(t => {
+      const act = t.dataset.covBtn === region;
+      t.classList.toggle('is-active', act);
+      t.setAttribute('aria-selected', String(act));
+    });
+    const activeNode = covNodes.find(n => n.dataset.covRegion === region);
+    if (covSignal && activeNode && activeNode.dataset.x && activeNode.dataset.y) {
+      covSignal.setAttribute('x2', activeNode.dataset.x);
+      covSignal.setAttribute('y2', activeNode.dataset.y);
+    }
+    if (one('#covKicker')) one('#covKicker').textContent = info.kicker;
+    if (one('#covTitle')) one('#covTitle').textContent = info.title;
+    if (one('#covDesc')) one('#covDesc').textContent = info.desc;
+    if (one('#covList')) one('#covList').innerHTML = info.items.map(s => `<li>${s}</li>`).join('');
+    if (one('#regionContactLabel')) one('#regionContactLabel').textContent = `Discuss a project in ${region}`;
+  }
+
+  covNodes.forEach(node => {
+    node.addEventListener('click', () => {
+      audioFX.switch();
+      selectCoverageRegion(node.dataset.covRegion);
+    });
+    node.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        audioFX.switch();
+        selectCoverageRegion(node.dataset.covRegion);
+      }
+    });
+  });
+
+  covTabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      audioFX.switch();
+      selectCoverageRegion(tab.dataset.covBtn);
+    });
+  });
+
+  const regionContactBtn = one('#regionContactBtn');
+  if (regionContactBtn) {
+    regionContactBtn.addEventListener('click', () => {
+      audioFX.click();
+      if (locationField && (!userEditedLocation || !locationField.value.trim())) {
+        locationField.value = activeCoverageRegion;
+        locationField.dispatchEvent(new Event('input', { bubbles: true }));
+      }
+      document.dispatchEvent(new CustomEvent('rifloop:region-selected', { detail: { region: activeCoverageRegion } }));
+      smoothScrollTo(one('#contact'), -20);
+    });
+  }
+
+  // Optional non-destructive sector handoff from <rifloop-clients>
+  const sectorToService = [
+    'Telecom Project',
+    'Civil Works & Trenching',
+    'Civil Works & Trenching',
+    'Cable Blowing & Installation',
+    'Business / Private Installation',
+    'Data Center Infrastructure'
+  ];
+  document.addEventListener('sectorchange', (e) => {
+    if (userEditedService || !serviceField || !e.detail) return;
+    const mapped = sectorToService[e.detail.index];
+    if (mapped) {
+      serviceField.value = mapped;
+      scopeChips.forEach(c => c.classList.toggle('is-active', c.dataset.scope === mapped));
+    }
+  });
+
+  scopeChips.forEach(chip => {
+    chip.addEventListener('click', () => {
+      audioFX.switch();
+      userEditedService = true;
+      scopeChips.forEach(c => c.classList.toggle('is-active', c === chip));
+      if (serviceField && chip.dataset.scope) {
+        serviceField.value = chip.dataset.scope;
+        serviceField.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+    });
+  });
+
+  function buildBriefText(form) {
     const fields = new FormData(form);
-    const body = [
-      `Name: ${fields.get('name')}`,
+    return [
+      'RIFLOOP — PROJECT ENQUIRY BRIEF',
+      '=================================',
+      `Name: ${fields.get('name') || '—'}`,
       `Company: ${fields.get('company') || '—'}`,
-      `Email: ${fields.get('email')}`,
+      `Email: ${fields.get('email') || '—'}`,
       `Phone: ${fields.get('phone') || '—'}`,
-      `Project Type: ${fields.get('service')}`,
+      `Project Type: ${fields.get('service') || '—'}`,
       `Project Location: ${fields.get('location') || '—'}`,
       '',
       'Project description:',
-      String(fields.get('message')).trim(),
+      String(fields.get('message') || '').trim() || '—',
       '',
-      'Sent from RIFLOOP website quote request.'
+      'Generated locally on RIFLOOP website (no server storage).'
     ].join('\n');
-    window.location.href = `mailto:contact@riform.be?subject=${encodeURIComponent('RIFLOOP | Quote request — ' + fields.get('service') + ' — ' + fields.get('name'))}&body=${encodeURIComponent(body)}`;
-    const note = one('#formNote');
-    note.textContent = labels[language].message;
-    note.classList.add('feedback');
-  });
+  }
+
+  const enquiryForm = one('#enquiryForm');
+  const formNote = one('#formNote');
+
+  const downloadBriefBtn = one('#downloadBriefBtn');
+  if (downloadBriefBtn && enquiryForm) {
+    downloadBriefBtn.addEventListener('click', () => {
+      if (!enquiryForm.reportValidity()) return;
+      audioFX.click();
+      const blob = new Blob([buildBriefText(enquiryForm)], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'rifloop-project-brief.txt';
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      if (formNote) {
+        formNote.textContent = 'Project brief downloaded locally (rifloop-project-brief.txt). Nothing was sent to a server.';
+        formNote.classList.add('feedback');
+      }
+    });
+  }
+
+  const copyBriefBtn = one('#copyBriefBtn');
+  if (copyBriefBtn && enquiryForm) {
+    copyBriefBtn.addEventListener('click', async () => {
+      if (!enquiryForm.reportValidity()) return;
+      audioFX.click();
+      try {
+        await navigator.clipboard.writeText(buildBriefText(enquiryForm));
+        if (formNote) {
+          formNote.textContent = 'Project brief copied to clipboard. Paste it into an email to contact@riform.be.';
+          formNote.classList.add('feedback');
+        }
+      } catch {
+        if (formNote) {
+          formNote.textContent = 'Clipboard unavailable — please use Download Brief or Request a Quote.';
+        }
+      }
+    });
+  }
+
+  if (enquiryForm) {
+    enquiryForm.addEventListener('submit', event => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      if (!form.reportValidity()) return;
+      audioFX.milestone();
+      const fields = new FormData(form);
+      const body = buildBriefText(form);
+      window.location.href = `mailto:contact@riform.be?subject=${encodeURIComponent('RIFLOOP | Quote request — ' + fields.get('service') + ' — ' + fields.get('name'))}&body=${encodeURIComponent(body)}`;
+      if (formNote) {
+        formNote.textContent = labels[language].message;
+        formNote.classList.add('feedback');
+      }
+    });
+  }
 
   /* ═════════════════════════════════════════════════════════════════════════
      14. CINEMATIC GSAP TIMELINES & SCROLL STORYTELLING

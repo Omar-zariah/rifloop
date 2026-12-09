@@ -7504,11 +7504,337 @@ form:invalid .form-send {
 
 /* Integrated V2 Network & Client Ecosystem sections */
 .rifloop-v2-section,
-.rifloop-clients-section {
+.rifloop-clients-section,
+.rifloop-tech-section {
   position: relative;
   background: #0B1018;
   overflow: clip;
   border-top: 1px solid rgba(245, 247, 250, 0.08);
+}
+
+/* Interactive Contact Console */
+.contact-console {
+  margin: 26px 0 28px;
+  padding: 16px;
+  background: rgba(11, 16, 24, 0.72);
+  border: 1px solid rgba(245, 247, 250, 0.14);
+  border-radius: 8px;
+}
+
+.contact-console-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: #FCC70B;
+  margin-bottom: 10px;
+}
+
+.contact-console-head > span:first-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.contact-map-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  background: #0B1018;
+  border: 1px solid rgba(245, 247, 250, 0.08);
+  border-radius: 6px;
+  margin-bottom: 12px;
+}
+
+.contact-hub {
+  cursor: pointer;
+  outline: none;
+}
+
+.contact-hub .hub-halo {
+  fill: rgba(252, 199, 11, 0.08);
+  stroke: rgba(252, 199, 11, 0.35);
+  stroke-width: 1;
+  transition: fill 0.25s ease, stroke 0.25s ease;
+}
+
+.contact-hub .hub-dot {
+  fill: #9AA6B2;
+  transition: fill 0.25s ease, transform 0.25s ease;
+}
+
+.contact-hub text {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  fill: #9AA6B2;
+  transition: fill 0.25s ease;
+}
+
+.contact-hub.is-active .hub-halo,
+.contact-hub:hover .hub-halo {
+  fill: rgba(252, 199, 11, 0.22);
+  stroke: #FCC70B;
+}
+
+.contact-hub.is-active .hub-dot,
+.contact-hub:hover .hub-dot {
+  fill: #FCC70B;
+}
+
+.contact-hub.is-active text,
+.contact-hub:hover text {
+  fill: #F5F7FA;
+}
+
+.contact-quick-scopes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.scope-chip {
+  background: rgba(27, 34, 44, 0.85);
+  border: 1px solid rgba(154, 166, 178, 0.25);
+  color: #9AA6B2;
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+  padding: 6px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+}
+
+.scope-chip:hover {
+  border-color: rgba(252, 199, 11, 0.55);
+  color: #F5F7FA;
+}
+
+.scope-chip.is-active {
+  background: rgba(252, 199, 11, 0.16);
+  border-color: #FCC70B;
+  color: #FCC70B;
+}
+
+/* Hero Blueprint Overlay */
+.hero-blueprint-city {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.72;
+}
+
+/* 05 — OUR COVERAGE (#coverage) */
+.coverage-section {
+  background: #0B1018;
+  padding: clamp(72px, 8vw, 120px) 0;
+  border-top: 1px solid rgba(245, 247, 250, 0.08);
+}
+
+.coverage-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 28px;
+  flex-wrap: wrap;
+  margin-bottom: 42px;
+}
+
+.coverage-intro {
+  color: #9AA6B2;
+  font-size: 14.5px;
+  line-height: 1.65;
+  max-width: 48ch;
+}
+
+.coverage-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(280px, 0.7fr);
+  gap: clamp(20px, 3vw, 44px);
+  align-items: stretch;
+}
+
+.coverage-map-panel {
+  background: #101721;
+  border: 1px solid rgba(245, 247, 250, 0.14);
+  border-radius: 6px;
+  padding: 18px;
+}
+
+.coverage-map-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 10px;
+  color: #9AA6B2;
+  margin-bottom: 12px;
+}
+
+.coverage-map-bar > span:first-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #FCC70B;
+}
+
+.coverage-map-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.map-node {
+  cursor: pointer;
+  outline: none;
+}
+
+.map-node text {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  fill: #9AA6B2;
+}
+
+.map-node.active text,
+.map-node:hover text {
+  fill: #F5F7FA;
+}
+
+.map-node.active .outer {
+  stroke: #FCC70B;
+  fill: rgba(252, 199, 11, 0.18);
+}
+
+.coverage-detail-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.coverage-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.region-tab {
+  background: #121923;
+  border: 1px solid #2a3644;
+  color: #9AA6B2;
+  padding: 10px 12px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
+}
+
+.region-tab:hover {
+  color: #F5F7FA;
+  border-color: #465768;
+}
+
+.region-tab.is-active {
+  background: rgba(252, 199, 11, 0.12);
+  border-color: #FCC70B;
+  color: #FCC70B;
+}
+
+.coverage-card {
+  flex: 1;
+  background: #101721;
+  border: 1px solid rgba(245, 247, 250, 0.14);
+  border-left: 3px solid #FCC70B;
+  border-radius: 6px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.coverage-kicker {
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  color: #24C8D8;
+}
+
+.coverage-card h3 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(22px, 2vw, 30px);
+  margin: 0;
+}
+
+.coverage-card p {
+  color: #aebbc8;
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.coverage-scope-list {
+  list-style: none;
+  padding: 0;
+  margin: 4px 0 8px;
+  display: grid;
+  gap: 6px;
+  font-size: 10.5px;
+  color: #F5F7FA;
+}
+
+.coverage-scope-list li {
+  padding-top: 6px;
+  border-top: 1px solid #202b37;
+}
+
+.contact-circuit-panel {
+  margin: 22px 0 24px;
+  padding: 16px;
+  background: rgba(11, 16, 24, 0.72);
+  border: 1px solid rgba(245, 247, 250, 0.14);
+  border-radius: 8px;
+}
+
+.contact-graphic {
+  width: 100%;
+  height: auto;
+  display: block;
+  margin-bottom: 12px;
+}
+
+.brief-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.brief-secondary {
+  background: #121a24;
+  border: 1px solid #354352;
+  color: #F5F7FA;
+  padding: 14px 16px;
+  border-radius: 4px;
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.brief-secondary:hover {
+  border-color: #24C8D8;
+  color: #24C8D8;
+}
+
+@media (max-width: 900px) {
+  .coverage-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 .install-stages-bar {
