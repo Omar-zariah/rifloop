@@ -30,6 +30,7 @@
     rel="stylesheet">
   <link rel="stylesheet" href="vendor/lenis.css">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="motion.css">
   <title>RIFLOOP — Fiber-Optic Infrastructure &amp; Network Deployment</title>
   <script type="application/ld+json">
   {
@@ -97,6 +98,20 @@
       </div>
       <div class="hero-grad"></div>
       <div class="hero-scanlines" aria-hidden="true"></div>
+      <svg id="heroArt" class="hero-blueprint-city" viewBox="0 0 1200 620" aria-hidden="true">
+        <g stroke="#9AA6B2" stroke-opacity="0.16" stroke-width="1" fill="none">
+          <path d="M120 440 L600 200 L1080 440 L600 600 Z" />
+          <path d="M240 380 L720 540 M360 320 L840 480 M480 260 L960 420" />
+          <path d="M360 520 L840 280 M480 560 L960 320 M240 480 L720 240" />
+        </g>
+        <g stroke="#FCC70B" stroke-opacity="0.32" stroke-width="1.6" fill="none">
+          <path d="M260 430 L520 300 L680 380 L910 265" />
+          <path d="M520 300 L520 215 M680 380 L680 295" />
+        </g>
+        <g stroke="#24C8D8" stroke-opacity="0.55" stroke-width="2" fill="none" stroke-dasharray="6 18">
+          <path d="M260 430 L520 300 L680 380 L910 265" />
+        </g>
+      </svg>
 
       <div class="hero-intro-layer" id="heroIntroLayer">
         <div class="hero-topline frame">
@@ -113,10 +128,13 @@
               <span class="hero-indented hero-highlight" data-t="heroLine2">world between.</span>
             </h1>
             <div class="hero-bottom-copy reveal">
-              <p data-t="heroBody">From civil works to fibre-optic deployment, we build the infrastructure that makes connectivity possible.</p>
+              <p data-t="heroBody">From civil works to fibre-optic deployment, we build the infrastructure that makes
+                connectivity possible.</p>
               <div class="hero-cta-group">
-                <a class="pill-link" href="#expertise"><span data-t="heroExplore">Explore our expertise</span><span class="round-arrow">↗</span></a>
-                <a class="hero-cta-secondary" href="#contact"><span data-t="heroSecondary">Start a project</span><span aria-hidden="true">→</span></a>
+                <a class="pill-link" href="#expertise"><span data-t="heroExplore">Explore our expertise</span><span
+                    class="round-arrow">↗</span></a>
+                <a class="hero-cta-secondary" href="#contact"><span data-t="heroSecondary">Start a project</span><span
+                    aria-hidden="true">→</span></a>
               </div>
             </div>
           </div>
@@ -146,34 +164,129 @@
           TESTING</span><i>✳</i><span>NETWORK CONNECTION</span><i>✳</i></div>
     </div>
 
+    <section class="install-scroll-section" id="installationFilm" aria-labelledby="installTitle">
+      <div class="install-scroll-track" id="installScrollTrack">
+        <div class="install-sticky">
+          <div class="install-media-stage">
+            <div class="install-video-frame">
+              <video id="installationVideo" class="install-video" muted playsinline preload="auto"
+                poster="assets/installation-poster.jpg"
+                aria-label="RIFLOOP fiber-optic installation from survey to activation">
+                <source src="media/rifloop-installation.mp4" type="video/mp4">
+              </video>
+            </div>
+            <div class="install-scrim-top" aria-hidden="true"></div>
+            <div class="install-scrim-bottom" aria-hidden="true"></div>
+          </div>
+
+          <div class="install-hud frame">
+            <header class="install-header" id="installHeader">
+              <span class="install-kicker mono"><i class="signal-dot"></i><span data-t="installTag">FIELD DEPLOYMENT
+                  SEQUENCE</span></span>
+              <h2 class="install-title" id="installTitle" data-t="installTitle">From trench to connection</h2>
+              <p class="install-subtitle" data-t="installSubtitle">Follow the complete field deployment from route
+                survey to verified optical delivery.</p>
+            </header>
+
+            <div class="install-footer">
+              <div class="install-stage-card" id="installStageCard" data-pos="left">
+                <div class="install-active-readout">
+                  <span class="mono install-stage-index" id="installStageCount">01 / 07</span>
+                  <span class="mono install-stage-kicker" id="installStageKicker">PHASE 01 · ENGINEERING</span>
+                  <span class="mono install-time-readout" id="installTimeReadout">00.0s / 30.2s</span>
+                </div>
+                <h3 class="install-stage-name" id="installStageName" data-t="installStage1">Survey &amp; Planning</h3>
+                <p class="install-stage-desc" id="installStageDesc" data-t="installStage1Desc">Every great network
+                  starts before the first cut. We map underground utilities, position access chambers, and engineer a
+                  disruption-free street route.</p>
+                <div class="install-stage-specs mono" id="installStageSpecs">UTILITY SCAN · ROUTE MAPPING · SITE SAFETY
+                </div>
+              </div>
+
+              <div class="install-stages-bar" role="tablist" aria-label="Installation stages">
+                <button type="button" class="install-stage-pill is-active" data-install-stage="0" role="tab"
+                  aria-selected="true">
+                  <span class="mono">01</span><span class="install-pill-label" data-t="installStage1">Survey &amp;
+                    Planning</span>
+                </button>
+                <button type="button" class="install-stage-pill" data-install-stage="1" role="tab"
+                  aria-selected="false">
+                  <span class="mono">02</span><span class="install-pill-label" data-t="installStage2">Trenching</span>
+                </button>
+                <button type="button" class="install-stage-pill" data-install-stage="2" role="tab"
+                  aria-selected="false">
+                  <span class="mono">03</span><span class="install-pill-label" data-t="installStage3">Duct
+                    Installation</span>
+                </button>
+                <button type="button" class="install-stage-pill" data-install-stage="3" role="tab"
+                  aria-selected="false">
+                  <span class="mono">04</span><span class="install-pill-label" data-t="installStage4">Backfilling</span>
+                </button>
+                <button type="button" class="install-stage-pill" data-install-stage="4" role="tab"
+                  aria-selected="false">
+                  <span class="mono">05</span><span class="install-pill-label" data-t="installStage5">Fiber
+                    Blowing</span>
+                </button>
+                <button type="button" class="install-stage-pill" data-install-stage="5" role="tab"
+                  aria-selected="false">
+                  <span class="mono">06</span><span class="install-pill-label" data-t="installStage6">Splicing</span>
+                </button>
+                <button type="button" class="install-stage-pill" data-install-stage="6" role="tab"
+                  aria-selected="false">
+                  <span class="mono">07</span><span class="install-pill-label" data-t="installStage7">Testing &amp;
+                    Delivery</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="install-progress-track" aria-hidden="true">
+            <i id="installProgressBar"></i>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="manifesto section-light" id="about" aria-labelledby="manifestoTitle">
       <div class="frame manifesto-layout">
         <div class="manifesto-main">
-          <p class="label-line reveal"><span class="label-index">01 / ABOUT</span><span data-t="manifestoTag">ABOUT
+          <p class="label-line reveal"><span class="label-index">01 / WHO WE ARE</span><span data-t="manifestoTag">ABOUT
               RIFLOOP</span></p>
           <h2 class="huge-heading reveal" id="manifestoTitle"><span
-              data-t="manifestoLine1">Infrastructure</span><br><span class="serif-accent" data-t="manifestoLine2">that
-              connects.</span></h2>
-          <p class="manifesto-copy reveal" data-t="manifestoBody">RIFLOOP delivers complete fiber-optic infrastructure
-            and technical installation services — from civil trenching and underground duct networks to cable blowing,
-            fusion splicing, OTDR testing, and data center connectivity.</p>
-          <a href="#expertise" class="line-link dark-link reveal"><span data-t="manifestoLink">Explore our
-              services</span><span aria-hidden="true">↗</span></a>
+              data-t="manifestoLine1">Engineering the physical</span><br><span class="serif-accent" data-t="manifestoLine2">layer
+              of connectivity.</span></h2>
+          <p class="manifesto-copy reveal" data-t="manifestoBody">RIFLOOP is a Belgian fiber-optic infrastructure initiative by RIFORM SRL — executing civil trenching, microduct pathways, cable blowing, fusion splicing, and OTDR certification with end-to-end discipline.</p>
+          <div class="about-pillars reveal">
+            <div class="about-pillar">
+              <span class="mono">01 / FULL-SCOPE EXECUTION</span>
+              <p>From street excavation and protective ducts to live data center and telecom racks.</p>
+            </div>
+            <div class="about-pillar">
+              <span class="mono">02 / FIELD-FIRST PRECISION</span>
+              <p>Clean reinstatement, micron-level arc fusion splicing, and disciplined tray management.</p>
+            </div>
+            <div class="about-pillar">
+              <span class="mono">03 / CERTIFIED HANDOVER</span>
+              <p>Verified OTDR measurements and structured technical documentation at every milestone.</p>
+            </div>
+          </div>
+          <a href="#method" class="line-link dark-link reveal"><span data-t="manifestoLink">See how we
+              build</span><span aria-hidden="true">↗</span></a>
         </div>
         <div class="manifesto-photo reveal"><img src="assets/field-team.jpg"
             alt="Illustrative image of a fiber technician installing orange microducts in a city street" width="1536"
             height="1024" loading="lazy">
-          <div class="photo-corner mono">FIG. 01&nbsp; / &nbsp;NETWORK INSTALLATION</div>
+          <div class="photo-corner mono">FIG. 01&nbsp; / &nbsp;BELGIUM FIELD OPERATIONS</div>
           <div class="photo-vertical mono">GROUNDWORK / DUCTS / SPLICING / TESTING</div>
         </div>
       </div>
-      <div class="frame manifesto-bottom mono"><span>RIFLOOP / A RIFORM INITIATIVE</span><span>BRUSSELS,
+      <div class="frame manifesto-bottom mono"><span>RIFLOOP / A RIFORM SRL INITIATIVE</span><span>BRUSSELS,
           BELGIUM</span><span>↘</span></div>
     </section>
 
     <section class="expertise dark-section" id="expertise" aria-labelledby="expertiseTitle">
       <div class="frame section-heading reveal">
-        <p class="label-line"><span class="label-index">02 / SERVICES</span><span data-t="expertiseTag">TECHNICAL
+        <p class="label-line"><span class="label-index">02 / 08</span><span data-t="expertiseTag">TECHNICAL
             SERVICES</span>
         </p>
         <div class="heading-split">
@@ -323,92 +436,11 @@
           ↓</span></div>
     </section>
 
-    <section class="install-scroll-section" id="installationFilm" aria-labelledby="installTitle">
-      <div class="install-scroll-track" id="installScrollTrack">
-        <div class="install-sticky">
-          <div class="install-media-stage">
-            <div class="install-video-frame">
-              <video id="installationVideo" class="install-video" muted playsinline preload="auto"
-                poster="assets/installation-poster.jpg"
-                aria-label="RIFLOOP fiber-optic installation from survey to activation">
-                <source src="media/rifloop-installation.mp4" type="video/mp4">
-              </video>
-            </div>
-            <div class="install-scrim-top" aria-hidden="true"></div>
-            <div class="install-scrim-bottom" aria-hidden="true"></div>
-          </div>
-
-          <div class="install-hud frame">
-            <header class="install-header" id="installHeader">
-              <span class="install-kicker mono"><i class="signal-dot"></i><span data-t="installTag">FIELD DEPLOYMENT
-                  SEQUENCE</span></span>
-              <h2 class="install-title" id="installTitle" data-t="installTitle">From trench to connection</h2>
-              <p class="install-subtitle" data-t="installSubtitle">Follow the complete field deployment from route
-                survey to verified optical delivery.</p>
-            </header>
-
-            <div class="install-footer">
-              <div class="install-stage-card" id="installStageCard" data-pos="left">
-                <div class="install-active-readout">
-                  <span class="mono install-stage-index" id="installStageCount">01 / 07</span>
-                  <span class="mono install-stage-kicker" id="installStageKicker">PHASE 01 · ENGINEERING</span>
-                  <span class="mono install-time-readout" id="installTimeReadout">00.0s / 30.2s</span>
-                </div>
-                <h3 class="install-stage-name" id="installStageName" data-t="installStage1">Survey &amp; Planning</h3>
-                <p class="install-stage-desc" id="installStageDesc" data-t="installStage1Desc">Every great network
-                  starts before the first cut. We map underground utilities, position access chambers, and engineer a
-                  disruption-free street route.</p>
-                <div class="install-stage-specs mono" id="installStageSpecs">UTILITY SCAN · ROUTE MAPPING · SITE SAFETY
-                </div>
-              </div>
-
-              <div class="install-stages-bar" role="tablist" aria-label="Installation stages">
-                <button type="button" class="install-stage-pill is-active" data-install-stage="0" role="tab"
-                  aria-selected="true">
-                  <span class="mono">01</span><span class="install-pill-label" data-t="installStage1">Survey &amp;
-                    Planning</span>
-                </button>
-                <button type="button" class="install-stage-pill" data-install-stage="1" role="tab"
-                  aria-selected="false">
-                  <span class="mono">02</span><span class="install-pill-label" data-t="installStage2">Trenching</span>
-                </button>
-                <button type="button" class="install-stage-pill" data-install-stage="2" role="tab"
-                  aria-selected="false">
-                  <span class="mono">03</span><span class="install-pill-label" data-t="installStage3">Duct
-                    Installation</span>
-                </button>
-                <button type="button" class="install-stage-pill" data-install-stage="3" role="tab"
-                  aria-selected="false">
-                  <span class="mono">04</span><span class="install-pill-label" data-t="installStage4">Backfilling</span>
-                </button>
-                <button type="button" class="install-stage-pill" data-install-stage="4" role="tab"
-                  aria-selected="false">
-                  <span class="mono">05</span><span class="install-pill-label" data-t="installStage5">Fiber
-                    Blowing</span>
-                </button>
-                <button type="button" class="install-stage-pill" data-install-stage="5" role="tab"
-                  aria-selected="false">
-                  <span class="mono">06</span><span class="install-pill-label" data-t="installStage6">Splicing</span>
-                </button>
-                <button type="button" class="install-stage-pill" data-install-stage="6" role="tab"
-                  aria-selected="false">
-                  <span class="mono">07</span><span class="install-pill-label" data-t="installStage7">Testing &amp;
-                    Delivery</span>
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <div class="install-progress-track" aria-hidden="true">
-            <i id="installProgressBar"></i>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <section class="rifloop-v2-section" id="method" aria-label="RIFLOOP interactive network infrastructure">
       <rifloop-network></rifloop-network>
     </section>
+
+
 
     <section class="rifloop-clients-section" id="network" aria-label="RIFLOOP client ecosystem and sectors">
       <rifloop-clients></rifloop-clients>
@@ -424,7 +456,7 @@
       </video>
       <div class="film-overlay"></div>
       <div class="frame film-inner">
-        <div class="film-header mono"><span>06 / CRAFT&nbsp; — &nbsp;<span data-t="filmTag">THE HUMAN
+        <div class="film-header mono"><span>06 / 08&nbsp; — &nbsp;<span data-t="filmTag">THE HUMAN
               DETAIL</span></span><span class="film-index">VISUAL CONCEPT / NOT PROJECT FOOTAGE</span></div>
         <div class="film-copy">
           <p class="eyebrow reveal" data-t="filmEyebrow">THE ART OF PRECISION</p>
@@ -446,7 +478,7 @@
 
     <section class="work-section dark-section" id="work" aria-labelledby="workTitle">
       <div class="frame work-head">
-        <p class="label-line"><span class="label-index">07 / CLOSE-UP</span><span data-t="workTag">A CLOSER LOOK</span></p>
+        <p class="label-line"><span class="label-index">07 / 08</span><span data-t="workTag">A CLOSER LOOK</span></p>
         <h2 id="workTitle" class="huge-heading"><span data-t="workLine1">One network.</span><br><span class="lime-text"
             data-t="workLine2">Many disciplines.</span></h2>
         <p data-t="workBody">A visual look at the materials, methods and precision that power the physical internet.</p>
@@ -490,7 +522,7 @@
 
     <section class="projects-section dark-section" id="projects" aria-labelledby="projectsTitle">
       <div class="frame">
-        <p class="label-line reveal"><span class="label-index">08 / PROJECTS</span><span data-t="projectsTag">PROJECTS &amp;
+        <p class="label-line reveal"><span class="label-index">08 / 09</span><span data-t="projectsTag">PROJECTS &amp;
             PORTFOLIO</span></p>
         <div class="projects-head">
           <h2 id="projectsTitle" class="huge-heading reveal"><span data-t="projectsLine1">Structured for</span><br><span
@@ -593,15 +625,221 @@
       </div>
     </section>
 
+    <section class="coverage-section dark-section" id="coverage" aria-labelledby="coverageTitle">
+      <div class="frame">
+        <div class="coverage-head">
+          <div>
+            <p class="label-line reveal"><span class="label-index">06 / OUR COVERAGE</span><span>BELGIUM PROJECT ENQUIRIES</span></p>
+            <h2 id="coverageTitle" class="huge-heading reveal">Connectivity starts<br><span class="lime-text">with a location.</span></h2>
+          </div>
+          <p class="coverage-intro reveal">Explore regional project enquiries across Belgium. Conceptual schematic shown for illustration — not a claim of existing installed infrastructure.</p>
+        </div>
+
+        <div class="coverage-grid">
+          <div class="coverage-map-panel visual-panel">
+            <div class="coverage-map-bar mono">
+              <span><i class="signal-dot"></i> BELGIUM PROJECT ENQUIRY MAP</span>
+              <span>ILLUSTRATIVE SCHEMATIC · NOT TO SCALE</span>
+            </div>
+            <svg id="mapArt" class="coverage-map-svg" viewBox="0 0 680 420" role="img" aria-label="Illustrative Belgium regional project map">
+              <defs>
+                <pattern id="covgrid" width="28" height="28" patternUnits="userSpaceOnUse">
+                  <path d="M28 0H0V28" stroke="#9AA6B2" stroke-opacity=".09" fill="none" />
+                </pattern>
+              </defs>
+              <rect width="680" height="420" rx="6" fill="url(#covgrid)" />
+              <path d="M125 145 L210 105 L335 92 L455 98 L545 150 L535 235 L475 305 L435 375 L350 320 L255 295 L155 235 Z" fill="#131b25" stroke="#3c4b5a" stroke-width="1.5" />
+              <path d="M190 155 L295 168 L480 155 M295 168 L365 275 M295 168 L265 122" fill="none" stroke="#FCC70B" stroke-opacity=".35" stroke-width="2" stroke-dasharray="5 7" />
+              <line id="coverageSignalLine" x1="295" y1="168" x2="295" y2="168" stroke="#24C8D8" stroke-width="2.5" />
+              <g class="map-node active" data-cov-region="Brussels" data-x="295" data-y="168" role="button" tabindex="0" aria-label="Brussels region">
+                <circle cx="295" cy="168" r="18" class="outer" fill="rgba(252,199,11,.12)" stroke="#FCC70B" stroke-width="1.5" />
+                <circle cx="295" cy="168" r="6" fill="#FCC70B" />
+                <text x="295" y="198" text-anchor="middle">BRUSSELS</text>
+              </g>
+              <g class="map-node" data-cov-region="Flanders" data-x="245" data-y="124" role="button" tabindex="0" aria-label="Flanders region">
+                <circle cx="245" cy="124" r="15" class="outer" fill="rgba(154,166,178,.08)" stroke="#9AA6B2" stroke-width="1.5" />
+                <circle cx="245" cy="124" r="5" fill="#9AA6B2" />
+                <text x="245" y="102" text-anchor="middle">FLANDERS</text>
+              </g>
+              <g class="map-node" data-cov-region="Limburg & Liège" data-x="475" data-y="165" role="button" tabindex="0" aria-label="Limburg and Liège region">
+                <circle cx="475" cy="165" r="15" class="outer" fill="rgba(154,166,178,.08)" stroke="#9AA6B2" stroke-width="1.5" />
+                <circle cx="475" cy="165" r="5" fill="#9AA6B2" />
+                <text x="475" y="143" text-anchor="middle">LIMBURG &amp; LIÈGE</text>
+              </g>
+              <g class="map-node" data-cov-region="Wallonia" data-x="365" data-y="278" role="button" tabindex="0" aria-label="Wallonia region">
+                <circle cx="365" cy="278" r="15" class="outer" fill="rgba(154,166,178,.08)" stroke="#9AA6B2" stroke-width="1.5" />
+                <circle cx="365" cy="278" r="5" fill="#9AA6B2" />
+                <text x="365" y="308" text-anchor="middle">WALLONIA</text>
+              </g>
+            </svg>
+          </div>
+
+          <aside class="coverage-detail-panel">
+            <div class="coverage-tabs" role="tablist" aria-label="Select Belgian region">
+              <button type="button" class="region-tab is-active" data-cov-btn="Brussels" role="tab" aria-selected="true">Brussels</button>
+              <button type="button" class="region-tab" data-cov-btn="Flanders" role="tab" aria-selected="false">Flanders</button>
+              <button type="button" class="region-tab" data-cov-btn="Limburg & Liège" role="tab" aria-selected="false">Limburg &amp; Liège</button>
+              <button type="button" class="region-tab" data-cov-btn="Wallonia" role="tab" aria-selected="false">Wallonia</button>
+            </div>
+            <div class="coverage-card" aria-live="polite">
+              <span class="mono coverage-kicker" id="covKicker">REGIONAL ENQUIRY · BRUSSELS</span>
+              <h3 id="covTitle">Brussels Capital Region</h3>
+              <p id="covDesc">Available for urban micro-trenching, ODF data center cross-connects, commercial campus links, and precision splicing enquiries subject to project scope.</p>
+              <ul class="coverage-scope-list mono" id="covList">
+                <li>URBAN CIVIL &amp; MICRODUCTS</li>
+                <li>DATA CENTER &amp; ENTERPRISE</li>
+                <li>OTDR VERIFICATION</li>
+              </ul>
+              <button type="button" class="pill-link" id="regionContactBtn">
+                <span id="regionContactLabel">Discuss a project in Brussels</span>
+                <span class="round-arrow">↗</span>
+              </button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="coverage-section dark-section" id="coverage" aria-labelledby="coverageTitle">
+      <div class="frame">
+        <div class="coverage-head">
+          <div>
+            <p class="label-line reveal"><span class="label-index">05 / OUR COVERAGE</span><span>ILLUSTRATIVE REGIONAL
+                MAP</span></p>
+            <h2 id="coverageTitle" class="huge-heading reveal">Connectivity starts<br><span class="lime-text">with a
+                location.</span></h2>
+          </div>
+          <p class="coverage-intro reveal">Explore regional project enquiries across Belgium. Conceptual schematic shown
+            for illustration — not a claim of existing installed infrastructure.</p>
+        </div>
+
+        <div class="coverage-grid">
+          <div class="coverage-map-panel visual-panel">
+            <div class="coverage-map-bar mono">
+              <span><i class="signal-dot"></i> BELGIUM PROJECT ENQUIRY MAP</span>
+              <span>ILLUSTRATIVE SCHEMATIC · NOT TO SCALE</span>
+            </div>
+            <svg id="mapArt" class="coverage-map-svg" viewBox="0 0 680 420" role="img"
+              aria-label="Illustrative Belgium regional project map">
+              <defs>
+                <pattern id="covgrid" width="28" height="28" patternUnits="userSpaceOnUse">
+                  <path d="M28 0H0V28" stroke="#9AA6B2" stroke-opacity=".09" fill="none" />
+                </pattern>
+              </defs>
+              <rect width="680" height="420" rx="6" fill="url(#covgrid)" />
+              <!-- Conceptual Belgium silhouette -->
+              <path
+                d="M125 145 L210 105 L335 92 L455 98 L545 150 L535 235 L475 305 L435 375 L350 320 L255 295 L155 235 Z"
+                fill="#131b25" stroke="#3c4b5a" stroke-width="1.5" />
+              <!-- Conceptual regional corridors -->
+              <path d="M190 155 L295 168 L480 155 M295 168 L365 275 M295 168 L265 122" fill="none" stroke="#FCC70B"
+                stroke-opacity=".35" stroke-width="2" stroke-dasharray="5 7" />
+              <line id="coverageSignalLine" x1="295" y1="168" x2="295" y2="168" stroke="#24C8D8" stroke-width="2.5" />
+              <g class="map-node active" data-cov-region="Brussels" data-x="295" data-y="168" role="button" tabindex="0"
+                aria-label="Brussels region">
+                <circle cx="295" cy="168" r="18" class="outer" fill="rgba(252,199,11,.12)" stroke="#FCC70B"
+                  stroke-width="1.5" />
+                <circle cx="295" cy="168" r="6" fill="#FCC70B" />
+                <text x="295" y="198" text-anchor="middle">BRUSSELS</text>
+              </g>
+              <g class="map-node" data-cov-region="Flanders" data-x="245" data-y="124" role="button" tabindex="0"
+                aria-label="Flanders region">
+                <circle cx="245" cy="124" r="15" class="outer" fill="rgba(154,166,178,.08)" stroke="#9AA6B2"
+                  stroke-width="1.5" />
+                <circle cx="245" cy="124" r="5" fill="#9AA6B2" />
+                <text x="245" y="102" text-anchor="middle">FLANDERS</text>
+              </g>
+              <g class="map-node" data-cov-region="Limburg & Liège" data-x="475" data-y="165" role="button" tabindex="0"
+                aria-label="Limburg and Liège region">
+                <circle cx="475" cy="165" r="15" class="outer" fill="rgba(154,166,178,.08)" stroke="#9AA6B2"
+                  stroke-width="1.5" />
+                <circle cx="475" cy="165" r="5" fill="#9AA6B2" />
+                <text x="475" y="143" text-anchor="middle">LIMBURG &amp; LIÈGE</text>
+              </g>
+              <g class="map-node" data-cov-region="Wallonia" data-x="365" data-y="278" role="button" tabindex="0"
+                aria-label="Wallonia region">
+                <circle cx="365" cy="278" r="15" class="outer" fill="rgba(154,166,178,.08)" stroke="#9AA6B2"
+                  stroke-width="1.5" />
+                <circle cx="365" cy="278" r="5" fill="#9AA6B2" />
+                <text x="365" y="308" text-anchor="middle">WALLONIA</text>
+              </g>
+            </svg>
+          </div>
+
+          <aside class="coverage-detail-panel">
+            <div class="coverage-tabs" role="tablist" aria-label="Select Belgian region">
+              <button type="button" class="region-tab is-active" data-cov-btn="Brussels" role="tab"
+                aria-selected="true">Brussels</button>
+              <button type="button" class="region-tab" data-cov-btn="Flanders" role="tab"
+                aria-selected="false">Flanders</button>
+              <button type="button" class="region-tab" data-cov-btn="Limburg & Liège" role="tab"
+                aria-selected="false">Limburg &amp; Liège</button>
+              <button type="button" class="region-tab" data-cov-btn="Wallonia" role="tab"
+                aria-selected="false">Wallonia</button>
+            </div>
+            <div class="coverage-card" aria-live="polite">
+              <span class="mono coverage-kicker" id="covKicker">REGIONAL ENQUIRY · BRUSSELS</span>
+              <h3 id="covTitle">Brussels Capital Region</h3>
+              <p id="covDesc">Available for urban micro-trenching, ODF data center cross-connects, commercial campus
+                links, and precision splicing enquiries subject to project scope.</p>
+              <ul class="coverage-scope-list mono" id="covList">
+                <li>URBAN CIVIL &amp; MICRODUCTS</li>
+                <li>DATA CENTER &amp; ENTERPRISE</li>
+                <li>OTDR VERIFICATION</li>
+              </ul>
+              <button type="button" class="pill-link" id="regionContactBtn">
+                <span id="regionContactLabel">Discuss a project in Brussels</span>
+                <span class="round-arrow">↗</span>
+              </button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
     <section class="contact" id="contact" aria-labelledby="contactTitle">
       <div class="frame contact-inner">
         <div class="contact-intro">
-          <p class="label-line"><span class="label-index">06 / LET'S CONNECT</span><span data-t="contactTag">COMPLETE THE CIRCUIT</span></p>
+          <p class="label-line"><span class="label-index">06 / LET'S CONNECT</span><span data-t="contactTag">COMPLETE
+              THE CIRCUIT</span></p>
           <h2 id="contactTitle" class="contact-title"><span data-t="contactLine1">Let's build</span><br><span
-              class="contact-indent" data-t="contactLine2">what comes next.</span> <span class="contact-arrow">↗</span></h2>
+              class="contact-indent" data-t="contactLine2">what comes next.</span> <span class="contact-arrow">↗</span>
+          </h2>
+          <div class="contact-circuit-panel">
+            <div class="contact-console-head mono">
+              <span><i class="signal-dot"></i> PROJECT CONNECTION STATUS</span>
+              <span id="contactCircuitStatus">LINKING · 0%</span>
+            </div>
+            <svg class="contact-graphic" viewBox="0 0 420 96" aria-hidden="true">
+              <path d="M22 48 H118 L154 24 H266 L302 48 H398" fill="none" stroke="#283544" stroke-width="4"
+                stroke-linecap="round" stroke-linejoin="round" />
+              <path id="contactCircuitProgress" d="M22 48 H118 L154 24 H266 L302 48 H398" fill="none" stroke="#FCC70B"
+                stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="22" cy="48" r="6" fill="#FCC70B" />
+              <circle cx="210" cy="24" r="5" fill="#24C8D8" />
+              <circle cx="398" cy="48" r="6" fill="#24C8D8" />
+              <text x="22" y="76" fill="#9AA6B2" font-family="monospace" font-size="9">ORIGIN</text>
+              <text x="210" y="76" text-anchor="middle" fill="#9AA6B2" font-family="monospace" font-size="9">SCOPE &amp;
+                ROUTE</text>
+              <text x="398" y="76" text-anchor="end" fill="#24C8D8" font-family="monospace"
+                font-size="9">TERMINAL</text>
+            </svg>
+            <div class="contact-quick-scopes mono" aria-label="Quick select project scope">
+              <button type="button" class="scope-chip is-active" data-scope="Civil Works & Trenching">CIVIL &amp;
+                TRENCHING</button>
+              <button type="button" class="scope-chip" data-scope="Cable Blowing & Installation">CABLE BLOWING</button>
+              <button type="button" class="scope-chip" data-scope="Fusion Splicing">SPLICING</button>
+              <button type="button" class="scope-chip" data-scope="Testing & Measurement">OTDR TESTING</button>
+              <button type="button" class="scope-chip" data-scope="Data Center Infrastructure">DATA CENTER</button>
+              <button type="button" class="scope-chip" data-scope="Telecom Project">TELECOM FTTH</button>
+            </div>
+          </div>
+
           <div class="contact-bottom">
-            <p data-t="contactBody">Tell us about your project, and let's explore the infrastructure behind your next connection.</p><a class="contact-primary"
-              href="mailto:contact@riform.be?subject=RIFLOOP%20project%20enquiry"><span data-t="contactButton">Start a project</span><span>↗</span></a>
+            <p data-t="contactBody">Tell us about your project, and let's explore the infrastructure behind your next
+              connection.</p><a class="contact-primary"
+              href="mailto:contact@riform.be?subject=RIFLOOP%20project%20enquiry"><span data-t="contactButton">Start a
+                project</span><span>↗</span></a>
           </div>
         </div>
         <div class="contact-form-shell">
@@ -643,8 +881,14 @@
             <div class="form-line"><label for="message" data-t="formMessage">PROJECT DESCRIPTION *</label><textarea
                 id="message" name="message" required minlength="10" maxlength="3000" rows="3"
                 placeholder="Scope, duct/cable requirements, timeline..."></textarea></div>
-            <button class="form-send" type="submit"><span data-t="formSubmit">REQUEST A QUOTE</span><span>↗</span></button>
-            <p class="form-note" id="formNote" data-t="formNote">Local brief generator only — opens your email client addressed to contact@riform.be. Nothing is stored or sent to a backend server.
+            <div class="brief-actions">
+              <button class="form-send" type="submit"><span data-t="formSubmit">REQUEST A
+                  QUOTE</span><span>↗</span></button>
+              <button class="brief-secondary mono" type="button" id="downloadBriefBtn">↓ DOWNLOAD BRIEF</button>
+              <button class="brief-secondary mono" type="button" id="copyBriefBtn">⎘ COPY BRIEF</button>
+            </div>
+            <p class="form-note" id="formNote" data-t="formNote">Local brief generator only — opens your email client
+              addressed to contact@riform.be. Nothing is stored or sent to a backend server.
             </p>
           </form>
         </div>
@@ -709,6 +953,7 @@
   <script src="rifloop-clients.js" defer></script>
   <script src="rifloop-tech.js" defer></script>
   <script src="script.js" defer></script>
+  <script src="motion.js" defer></script>
 </body>
 
 </html>

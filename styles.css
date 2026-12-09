@@ -7837,6 +7837,42 @@ form:invalid .form-send {
   }
 }
 
+/* Pro About Pillars */
+.about-pillars {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin: 28px 0 30px;
+}
+
+.about-pillar {
+  border-top: 2px solid rgba(11, 16, 24, 0.16);
+  padding-top: 12px;
+}
+
+.about-pillar span.mono {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: #0B1018;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.about-pillar p {
+  font-size: 13px;
+  line-height: 1.55;
+  color: #394654;
+  margin: 0;
+}
+
+@media (max-width: 820px) {
+  .about-pillars {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+}
+
 .install-stages-bar {
   display: grid;
   grid-template-columns: repeat(8, minmax(0, 1fr));
